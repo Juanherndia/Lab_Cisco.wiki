@@ -2,6 +2,7 @@
 
 ## Tabla de Contenidos
 - 1. Introducción
+     - Enfoque
      - Objetivos
 - 2. Herramientas 
 - 3. Metodología
