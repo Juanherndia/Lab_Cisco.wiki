@@ -32,7 +32,7 @@ Primero se realizó el cableado estructurado, interconectando los patch pannels 
 
 Para verificar que las VLANS hayan sido creadas correctamente, se utiliza el comando "show vlan brief" en el CLI del switch, el cual despliega la información acerca de las VLANS.
 
-En segundo lugar, para el router se 
+En segundo lugar, para el router se configuro su default gateway, 
 
 
 
