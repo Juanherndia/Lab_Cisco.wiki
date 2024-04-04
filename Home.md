@@ -24,11 +24,17 @@ Se utilizó el software Cisco Packet Tracer para diseñar y simular conexiones a
 ![image](https://github.com/Juanherndia/Lab_Cisco/assets/140460669/f4722451-ed72-4481-b634-18360fdcc7a6)
 
 ## Metodología
-Primero se realizó el cableado estructurado, interconectando los patch pannels entre si mediante los punchdowns de cada patch pannel de interconexión. Luego conectamos el Switch 1 al patch Pannel A para realizar la conexión de los computadores de la sala. A continuación continuamos con la configuración de las IP de cada uno de los PC, se le asignó una IPV4 a cada uno de los PC de manera estática. Teniendo esto se configuraron tanto el switch como el router haciendo uso de un cable de consola que se encontraba conectado a uno de los PC. El objetivo principal de la confuguración del start up de cada uno de estos dos dispositivos era colocar un nombre, una contraseña de acceso, un mensaje de inicio y el numero de personas que pueden usar la red. Individualmente, para el switch se habilitaron y dividieron unicamente los puertos que se usaron para cada VLAN. Posteriormente se crearon las siguientes VLAN;
+Primero se realizó el cableado estructurado, interconectando los patch pannels entre si mediante los punchdowns de cada patch pannel de interconexión. Luego conectamos el Switch 1 al patch Pannel A para realizar la conexión de los computadores de la sala. A continuación continuamos con la configuración de las IP de cada uno de los PC, se le asignó una IPV4 a cada uno de los PC de manera estática. Teniendo esto se configuraron tanto el switch como el router haciendo uso de un cable de consola que se encontraba conectado a uno de los PC. El objetivo principal de la confuguración del start up de cada uno de estos dos dispositivos era colocar un nombre, una contraseña de acceso, un mensaje de inicio y el numero de personas que pueden usar la red. Individualmente, para el switch se habilitaron y dividieron unicamente los puertos que se usaron para cada VLAN. Posteriormente se crearon las siguientes VLAN en cada uno de los switches;
 1. VLAN 99: Enlaces troncales, Nativa y los puertos Fa0/1-5.
 2. VLAN 30: Tecnología, PC 1-4, Id: 172.19.30.0 y los puertos Fa0/6-9.
 3. VLAN 15: Marketing, PC 2-5, Id: 172.19.15.0 y los puertos Fa0/10-12.
 4. VLAN 10: Tesorería, PC 3-6, Id: 172.19.10.0 y los puertos Fa0/13-24.
+
+Para verificar que las VLANS hayan sido creadas correctamente, se utiliza el comando "show vlan brief" en el CLI del switch, el cual despliega la información acerca de las VLANS.
+
+En segundo lugar, para el router se 
+
+
 
 
 
