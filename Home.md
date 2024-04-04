@@ -42,7 +42,9 @@ El acceso a la configuración de los dispositivos se facilitó mediante un cable
 4. VLAN 10: Tesorería, PC 3-6, Id: 172.19.10.0 y los puertos Fa0/13-24.
 
 Para verificar que las VLANS hayan sido creadas correctamente, se utiliza el comando "show vlan brief" en el CLI del switch, el cual despliega la información acerca de las VLANS.
-En segundo lugar, para el router se configuro su default gateway
+En segundo lugar, para el router se configuro su default gateway.
+Con esto se resuelve la pregunta de ¿Los PCs tienen conectividad con su puerta de enlace?, ya que segun lo evidenciado si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
+
 
 c.
 
