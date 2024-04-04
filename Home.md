@@ -11,6 +11,8 @@
 - 5. Referencias de apoyo
 
 ## Introducción
+Se plantea abordar la configuración de una topología de red empresarial utilizando el software de simulación Cisco Packet Tracer. El objetivo principal es recrear y configurar una red lógica basada en la topología física que se proporciono, para ello se se recrea y configura una red empresarial en Cisco Packet Tracer, siguiendo pasos específicos. Se monta la topología lógica con switches y routers de Cisco, se asignan direcciones IP a interfaces, se verifican las asignaciones en los equipos cliente y se crean/configuran VLANs.
+
 ### Objetivos:
 * Recordar los conceptos relacionados con redes de área local (LAN).
 * Construir una LAN en la sala de redes emulado en CISCO Packet Tracer.
