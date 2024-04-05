@@ -43,13 +43,13 @@ El acceso a la configuración de los dispositivos se facilitó mediante un cable
 4. VLAN 10: Tesorería, PC 3-6, Id: 172.19.10.0 y los puertos Fa0/13-24.
 
 Para verificar que las VLANS hayan sido creadas correctamente, se utiliza el comando "show vlan brief" en el CLI del switch, el cual despliega la información acerca de las VLANS.
-En segundo lugar, para el router se configuro su default gateway.
-Con esto se resuelve la pregunta de ¿Los PCs tienen conectividad con su puerta de enlace?, ya que segun lo evidenciado si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
+En segundo lugar, para el router se configuro su default gateway. (2)
+Con esto se resuelve la pregunta de:  ¿Los PCs tienen conectividad con su puerta de enlace?, ya que segun lo evidenciado si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
 
 
 c.
 
-Para verificar que el protocolo STP estuviese configurado se suele usar el comando " show spanning-tree", mas sin embargo para este caso no se utilizo el comando "show spanning-tree", aunque configuré el protocolo en el router. No fue necesario para esta situación específica, dado que los switches ya lo tienen implementado. En cambio, nos centramos en configurar el trunking. Esta decisión se debe a que el diseño de la red no presenta bucles, y además, no hay interconexión directa de computadoras entre sí.
+Para verificar que el protocolo STP estuviese configurado se suele usar el comando " show spanning-tree", mas sin embargo para este caso no se utilizo el comando "show spanning-tree", aunque configuré el protocolo en el router. No fue necesario para esta situación específica, dado que los switches ya lo tienen implementado. En cambio, nos centramos en configurar el trunking. Esta decisión se debe a que el diseño de la red no presenta bucles, y además, no hay interconexión directa de computadoras entre sí. (2)
 
 
 
@@ -60,7 +60,7 @@ Para verificar que el protocolo STP estuviese configurado se suele usar el coman
 
  ¿Qué comandos TCP/IP debe utilizar? 
 
-Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo
+Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo (1)
 
 
  ¿Los PCs tienen conectividad con su puerta de enlace? ¿Por qué? 
@@ -102,7 +102,7 @@ Sí se puede desde los dispositivos que hacen parte de la tabla arp del switch, 
 ## Retos
 
 Nos enfrentamos a dificultades debido a que estábamos tratando las VLANs como si fueran normales, lo que provocó que el protocolo trunking del router no funcionara correctamente.
-Lo solucionamos configurando correctamente las VLANs en los switches y el router, utilizando el protocolo adecuado de trunking, como IEEE 802.1Q. Esto implica configurar los puertos en los switches que conectan con el router como puertos de trunking, asegurándonos de que el router esté configurado para admitir y etiquetar correctamente el tráfico VLAN. Una vez realizada esta configuración, el protocolo trunking permitirá que el tráfico de VLAN fluya correctamente entre los switches y el router, asegurando una comunicación eficiente entre las diferentes VLANs de la red.
+Lo solucionamos configurando correctamente las VLANs en los switches y el router, utilizando el protocolo adecuado de trunking, como IEEE 802.1Q. Esto implica configurar los puertos en los switches que conectan con el router como puertos de trunking, asegurándonos de que el router esté configurado para admitir y etiquetar correctamente el tráfico VLAN. Una vez realizada esta configuración, el protocolo trunking permitirá que el tráfico de VLAN fluya correctamente entre los switches y el router, asegurando una comunicación eficiente entre las diferentes VLANs de la red. (2)
 
 ## Conclusiones, recomendaciones y referencias
 En el desarrollo de este laboratorio, pudimos evidenciar como es el procedimiento para crear una red local junto con redes virtuales con el objetivo de ahorrar dispositivos fisicos en la topología y montaje de la red. Además de esto tuvimos en cuenta el cableado estructurado que proximante nos facilitará la conexión entre diferentes racks. Teniendo en cuenta lo anterior, dentro de la construcción de la red pudimos evidenciar el protocolo spanning-tree, el cuál ya se encuentra configurado por defecto. Finalmente, para para poder verificar el funcionamiento de la red local, utilizamos los comandos mencionados anteriormente. 
