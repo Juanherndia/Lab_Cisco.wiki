@@ -106,7 +106,9 @@ Lo solucionamos configurando correctamente las VLANs en los switches y el router
 
 ## Conclusiones, recomendaciones y referencias
 (1) Configuración de los parámetros de interfaz de puerto a VLAN en un switch a través de la CLI. (2024, 1 enero). Cisco. https://www.cisco.com/c/es_mx/support/docs/smb/switches/cisco-small-business-300-series-managed-switches/smb5653-configure-port-to-vlan-interface-settings-on-a-switch-throug.html 
+
 (2) Lectures. (2024). Lecture#4 - Part 1  And Lecture#3-Part-3. https://unisabanaedu.sharepoint.com/sites/Section_37800134574637/_layouts/15/Doc.aspx?sourcedoc={0faf82df-0dbd-4459-a87b-883f81fb9734}&action=view&wd=target%28_Content%20Library%2FUsing%20the%20Content%20Library.one%7C79744ef6-70d6-4810-a9af-2873af1b90f9%2FLecture3-Part-3%7Cc1b0d15d-3207-934c-ad12-78a32fabf640%2F%29
+
 (3)
 
 
