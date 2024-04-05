@@ -8,9 +8,10 @@
 - 3. Metodología
      - a. Selección de Topologías
      - b. Conexión de Dispositivos
-     - c. Protocolo STP 
-- 4. Retos
-- 5. Referencias de apoyo
+     - c. Protocolo STP
+- 4. Resolucion a las preguntas
+- 5. Retos
+- 6. Conclusiones, recomendaciones y referencias
 
 ## Introducción
 Se plantea abordar la configuración de una topología de red empresarial utilizando el software de simulación Cisco Packet Tracer. El objetivo principal es recrear y configurar una red lógica basada en la topología física que se proporciono, para ello se se recrea y configura una red empresarial en Cisco Packet Tracer, siguiendo pasos específicos. Se monta la topología lógica con switches y routers de Cisco, se asignan direcciones IP a interfaces, se verifican las asignaciones en los equipos cliente y se crean/configuran VLANs.
@@ -52,8 +53,49 @@ Para verificar que el protocolo STP estuviese configurado se suele usar el coman
 
 
 
+## Resolucion a las preguntas
+
+ Verifique que haya conectividad entre las PCs pertenecientes a la misma VLAN.
+<img width="394" alt="ipconfig vlan" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/42144ae7-66c1-4d04-a83b-803f287e3031">
+
+ ¿Qué comandos TCP/IP debe utilizar? 
+
+Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo
 
 
+ ¿Los PCs tienen conectividad con su puerta de enlace? ¿Por qué? 
+
+Si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
+
+<img width="535" alt="root bridge" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/3dfc97ca-2717-438f-bc19-d2fda770824f">
+
+ ¿Existe conectividad entre PCs pertenecientes a VLAN distintas? ¿Por qué? 
+
+En efecto, ya que unos pc están conectados a una Vlan, mientras otros están conectados a otra Vlan, y estos reciben información o interactuar de alguna forma con ellas gracias a la Topografía troncal que se está manejando
+
+ Capture la verificación realizada.
+<img width="395" alt="ping otro compu" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/16b647c9-e9a0-4889-9485-4081fff4486f">
+
+
+ Verifique que el protocolo STP esté configurado. ¿Qué comando CISCO debe utilizar? 
+
+Se usa show spanning-tree , no lo usé pero sí configuré el protocolo en el router, para este caso en particular no lo necesitamos ya que los switches ya lo tienen, lo que se configura es el trunking. Esto se debe a que no había bucles en el diseño, no interconectamos computadores directamente
+
+¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
+RESPONDER, NO SE
+ 
+Capture la verificación realizada.
+
+<img width="850" alt="ping gateway" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/ff067544-4375-4a8b-a7ee-ff3a2770e0d8">
+
+
+
+ Verifique que sea posible hacer Telnet desde un PC a los demás switches y al router R1. ¿Qué comando TCP/IP debe utilizar?
+
+Sí se puede desde los dispositivos que hacen parte de la tabla arp del switch, no se necesita comando, solo se muestra el Enable en la casilla de verificación Telnet Service para evidenciar que sí se puede desde los dispositivos en este caso en particular, pero se podría escribir “telnet”, el nombre del equipo remoto o la dirección IP y esperar a que la conexión de Telnet haga ping en el puerto para comprobar si está abierto.
+
+ Capture la verificación realizada.
+<img width="935" alt="telnet sw1" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/9eeba84a-a7ad-4e96-a582-baad6627798a">
 
 
 
@@ -62,7 +104,7 @@ Para verificar que el protocolo STP estuviese configurado se suele usar el coman
 Nos enfrentamos a dificultades debido a que estábamos tratando las VLANs como si fueran normales, lo que provocó que el protocolo trunking del router no funcionara correctamente.
 Lo solucionamos configurando correctamente las VLANs en los switches y el router, utilizando el protocolo adecuado de trunking, como IEEE 802.1Q. Esto implica configurar los puertos en los switches que conectan con el router como puertos de trunking, asegurándonos de que el router esté configurado para admitir y etiquetar correctamente el tráfico VLAN. Una vez realizada esta configuración, el protocolo trunking permitirá que el tráfico de VLAN fluya correctamente entre los switches y el router, asegurando una comunicación eficiente entre las diferentes VLANs de la red.
 
-## Referencias de apoyo
+## Conclusiones, recomendaciones y referencias
 
 
 Metodología
