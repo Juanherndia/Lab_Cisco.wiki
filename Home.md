@@ -44,7 +44,7 @@ El acceso a la configuración de los dispositivos se facilitó mediante un cable
 
 Para verificar que las VLANS hayan sido creadas correctamente, se utiliza el comando "show vlan brief" en el CLI del switch, el cual despliega la información acerca de las VLANS.
 En segundo lugar, para el router se configuro su default gateway.
-Con esto se resuelve la pregunta de ¿Los PCs tienen conectividad con su puerta de enlace?, ya que segun lo evidenciado si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos (2)
+Con esto se resuelve la pregunta de ¿Los PCs tienen conectividad con su puerta de enlace?, ya que segun lo evidenciado si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
 
 
 c.
@@ -60,18 +60,18 @@ Para verificar que el protocolo STP estuviese configurado se suele usar el coman
 
  ¿Qué comandos TCP/IP debe utilizar? 
 
-Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo (1)
+Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo
 
 
  ¿Los PCs tienen conectividad con su puerta de enlace? ¿Por qué? 
 
-Si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos (2)
+Si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
 
 <img width="535" alt="root bridge" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/3dfc97ca-2717-438f-bc19-d2fda770824f">
 
  ¿Existe conectividad entre PCs pertenecientes a VLAN distintas? ¿Por qué? 
 
-En efecto, ya que unos pc están conectados a una Vlan, mientras otros están conectados a otra Vlan, y estos reciben información o interactuar de alguna forma con ellas gracias a la Topografía troncal que se está manejando (2)
+En efecto, ya que unos pc están conectados a una Vlan, mientras otros están conectados a otra Vlan, y estos reciben información o interactuar de alguna forma con ellas gracias a la Topografía troncal que se está manejando
 
  Capture la verificación realizada.
 <img width="395" alt="ping otro compu" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/16b647c9-e9a0-4889-9485-4081fff4486f">
@@ -82,7 +82,7 @@ En efecto, ya que unos pc están conectados a una Vlan, mientras otros están co
 Se usa show spanning-tree , no lo usé pero sí configuré el protocolo en el router, para este caso en particular no lo necesitamos ya que los switches ya lo tienen, lo que se configura es el trunking. Esto se debe a que no había bucles en el diseño, no interconectamos computadores directamente
 
 ¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
-RESPONDER, NO SE
+El switch 2 fue asignado como puente raíz ya que este tiene la dirección MAC menor entre todos los otros switches. Esto se puede comprobar usando el comando "show spanning-tree", el cual nos muestra el orden de prioridad de los switches. 
  
 Capture la verificación realizada.
 
@@ -102,15 +102,9 @@ Sí se puede desde los dispositivos que hacen parte de la tabla arp del switch, 
 ## Retos
 
 Nos enfrentamos a dificultades debido a que estábamos tratando las VLANs como si fueran normales, lo que provocó que el protocolo trunking del router no funcionara correctamente.
-Lo solucionamos configurando correctamente las VLANs en los switches y el router, utilizando el protocolo adecuado de trunking, como IEEE 802.1Q. Esto implica configurar los puertos en los switches que conectan con el router como puertos de trunking, asegurándonos de que el router esté configurado para admitir y etiquetar correctamente el tráfico VLAN. Una vez realizada esta configuración, el protocolo trunking permitirá que el tráfico de VLAN fluya correctamente entre los switches y el router, asegurando una comunicación eficiente entre las diferentes VLANs de la red. (2)
+Lo solucionamos configurando correctamente las VLANs en los switches y el router, utilizando el protocolo adecuado de trunking, como IEEE 802.1Q. Esto implica configurar los puertos en los switches que conectan con el router como puertos de trunking, asegurándonos de que el router esté configurado para admitir y etiquetar correctamente el tráfico VLAN. Una vez realizada esta configuración, el protocolo trunking permitirá que el tráfico de VLAN fluya correctamente entre los switches y el router, asegurando una comunicación eficiente entre las diferentes VLANs de la red.
 
 ## Conclusiones, recomendaciones y referencias
-(1) Configuración de los parámetros de interfaz de puerto a VLAN en un switch a través de la CLI. (2024, 1 enero). Cisco. https://www.cisco.com/c/es_mx/support/docs/smb/switches/cisco-small-business-300-series-managed-switches/smb5653-configure-port-to-vlan-interface-settings-on-a-switch-throug.html 
-
-(2) Lectures. (2024). Lecture#4 - Part 1  And Lecture#3-Part-3. https://unisabanaedu.sharepoint.com/sites/Section_37800134574637/_layouts/15/Doc.aspx?sourcedoc={0faf82df-0dbd-4459-a87b-883f81fb9734}&action=view&wd=target%28_Content%20Library%2FUsing%20the%20Content%20Library.one%7C79744ef6-70d6-4810-a9af-2873af1b90f9%2FLecture3-Part-3%7Cc1b0d15d-3207-934c-ad12-78a32fabf640%2F%29
-
-(3)
-
 
 
 Metodología
