@@ -43,13 +43,13 @@ El acceso a la configuración de los dispositivos se facilitó mediante un cable
 4. VLAN 10: Tesorería, PC 3-6, Id: 172.19.10.0 y los puertos Fa0/13-24.
 
 Para verificar que las VLANS hayan sido creadas correctamente, se utiliza el comando "show vlan brief" en el CLI del switch, el cual despliega la información acerca de las VLANS.
-En segundo lugar, para el router se configuro su default gateway. (2)
+En segundo lugar, para el router se configuro su default gateway. [2]
 Con esto se resuelve la pregunta de:  ¿Los PCs tienen conectividad con su puerta de enlace?, ya que segun lo evidenciado si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
 
 
 c.
 
-Para verificar que el protocolo STP estuviese configurado se suele usar el comando " show spanning-tree", mas sin embargo para este caso no se utilizo el comando "show spanning-tree", aunque configuré el protocolo en el router. No fue necesario para esta situación específica, dado que los switches ya lo tienen implementado. En cambio, nos centramos en configurar el trunking. Esta decisión se debe a que el diseño de la red no presenta bucles, y además, no hay interconexión directa de computadoras entre sí. (2)
+Para verificar que el protocolo STP estuviese configurado se suele usar el comando " show spanning-tree", mas sin embargo para este caso no se utilizo el comando "show spanning-tree", aunque configuré el protocolo en el router. No fue necesario para esta situación específica, dado que los switches ya lo tienen implementado. En cambio, nos centramos en configurar el trunking. Esta decisión se debe a que el diseño de la red no presenta bucles, y además, no hay interconexión directa de computadoras entre sí. [2]
 
 
 
@@ -60,7 +60,7 @@ Para verificar que el protocolo STP estuviese configurado se suele usar el coman
 
  ¿Qué comandos TCP/IP debe utilizar? 
 
-Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo (1)
+Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo [1]
 
 
  ¿Los PCs tienen conectividad con su puerta de enlace? ¿Por qué? 
@@ -107,7 +107,7 @@ Lo solucionamos configurando correctamente las VLANs en los switches y el router
 ## Conclusiones, recomendaciones y referencias
 En el desarrollo de este laboratorio, pudimos evidenciar como es el procedimiento para crear una red local junto con redes virtuales con el objetivo de ahorrar dispositivos fisicos en la topología y montaje de la red. Además de esto tuvimos en cuenta el cableado estructurado que proximante nos facilitará la conexión entre diferentes racks. Teniendo en cuenta lo anterior, dentro de la construcción de la red pudimos evidenciar el protocolo spanning-tree, el cuál ya se encuentra configurado por defecto. Finalmente, para para poder verificar el funcionamiento de la red local, utilizamos los comandos mencionados anteriormente. 
 
-(1) Configuración de los parámetros de interfaz de puerto a VLAN en un switch a través de la CLI. (2024, 1 enero). Cisco. https://www.cisco.com/c/es_mx/support/docs/smb/switches/cisco-small-business-300-series-managed-switches/smb5653-configure-port-to-vlan-interface-settings-on-a-switch-throug.html Lectures. (2024). 
+[1] Configuración de los parámetros de interfaz de puerto a VLAN en un switch a través de la CLI. (2024, 1 enero). Cisco. https://www.cisco.com/c/es_mx/support/docs/smb/switches/cisco-small-business-300-series-managed-switches/smb5653-configure-port-to-vlan-interface-settings-on-a-switch-throug.html Lectures. (2024). 
 
-(2) Lecture#4 - Part 1  And Lecture#3-Part-3. https://unisabanaedu.sharepoint.com/sites/Section_37800134574637/_layouts/15/Doc.aspx?sourcedoc={0faf82df-0dbd-4459-a87b-883f81fb9734}&action=view&wd=target%28_Content%20Library%2FUsing%20the%20Content%20Library.one%7C79744ef6-70d6-4810-a9af-2873af1b90f9%2FLecture3-Part-3%7Cc1b0d15d-3207-934c-ad12-78a32fabf640%2F%29
+[2] Lecture#4 - Part 1  And Lecture#3-Part-3. https://unisabanaedu.sharepoint.com/sites/Section_37800134574637/_layouts/15/Doc.aspx?sourcedoc={0faf82df-0dbd-4459-a87b-883f81fb9734}&action=view&wd=target%28_Content%20Library%2FUsing%20the%20Content%20Library.one%7C79744ef6-70d6-4810-a9af-2873af1b90f9%2FLecture3-Part-3%7Cc1b0d15d-3207-934c-ad12-78a32fabf640%2F%29
 
