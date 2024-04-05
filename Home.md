@@ -105,11 +105,5 @@ Nos enfrentamos a dificultades debido a que estábamos tratando las VLANs como s
 Lo solucionamos configurando correctamente las VLANs en los switches y el router, utilizando el protocolo adecuado de trunking, como IEEE 802.1Q. Esto implica configurar los puertos en los switches que conectan con el router como puertos de trunking, asegurándonos de que el router esté configurado para admitir y etiquetar correctamente el tráfico VLAN. Una vez realizada esta configuración, el protocolo trunking permitirá que el tráfico de VLAN fluya correctamente entre los switches y el router, asegurando una comunicación eficiente entre las diferentes VLANs de la red.
 
 ## Conclusiones, recomendaciones y referencias
+En el desarrollo de este laboratorio, pudimos evidenciar como es el procedimiento para crear una red local junto con redes virtuales con el objetivo de ahorrar dispositivos fisicos en la topología y montaje de la red. Además de esto tuvimos en cuenta el cableado estructurado que proximante nos facilitará la conexión entre diferentes racks. Teniendo en cuenta lo anterior, dentro de la construcción de la red pudimos evidenciar el protocolo spanning-tree, el cuál ya se encuentra configurado por defecto. Finalmente, para para poder verificar el funcionamiento de la red local, utilizamos los comandos mencionados anteriormente. 
 
-
-Metodología
-(1) Síntesis de la metodología seguida para el montaje, configuración y verificación del funcionamiento de la topología en Cisco Packet Tracer
-(2) Resultados de configuración y verificación de funcionamiento de la topología; 
-(3) Respuestas a las preguntas formuladas en la sección de procedimiento; 
-(4) Retos presentados durante el desarrollo de la práctica; 
-(5) Conclusiones, recomendaciones y referencias. 
