@@ -14,14 +14,14 @@
 - 6. Conclusiones, recomendaciones y referencias
 
 ## Introducción
-Se plantea abordar la configuración de una topología de red empresarial utilizando el software de simulación Cisco Packet Tracer. El objetivo principal es recrear y configurar una red lógica basada en la topología física que se proporciono, para ello se se recrea y configura una red empresarial en Cisco Packet Tracer, siguiendo pasos específicos. Se monta la topología lógica con switches y routers de Cisco, se asignan direcciones IP a interfaces, se verifican las asignaciones en los equipos cliente y se crean/configuran VLANs.
+Se plantea profundizar en los conceptos clave relacionados con redes LAN, WLAN, VLAN, IPv4 y Subneteo, así como en la construcción y configuración de redes de área Campus, la interconexión WAN e IPv4 en entornos emulados en Packet Tracer. Se abordará también la configuración de servicios esenciales como DHCP y DNS, junto con el análisis del flujo de datos de diversos servicios a través de la red. Este estudio proporcionará una comprensión detallada y práctica de los fundamentos y operaciones de las redes informáticas, con aplicaciones concretas en la configuración y gestión de infraestructuras de red.
 
 ### Objetivos:
-* Recordar los conceptos relacionados con redes de área local (LAN).
-* Construir una LAN en la sala de redes emulado en CISCO Packet Tracer.
-* Realizar tareas de configuración básica de dispositivos de red switch LAN y router CISCO.
-* Configurar VLAN y el protocolo Spanning Tree (STP, 802.1D) en switches CISCO.
-* Simular y analizar el tráfico generado dentro de la LAN al diagnosticar la conectividad entre PCs y estos con su puerta de enlace (gateway).
+* Afianzar los conceptos relacionados con redes LAN, WLAN, VLAN, IPv4 y Subneteo.
+* Construir y configurar redesde área Campus, basadas en tecnologías LAN y WLAN, interconexión WAN e IPv4 en la sala de redes emulada en Packet Tracer.
+* Configurar el servicio de gestión dinámica de direcciones IP basado en DHCP.
+* Configurar el servicio de espacio de nombres de dominio basado en DNS.
+* Simular y analizar el flujo de datos de los diferentes servicios a través de la red en Packet Tracer.
 
 ## Herramientas:
 Se utilizó el software Cisco Packet Tracer para diseñar y simular conexiones alámbricas e inalámbricas.
@@ -31,7 +31,9 @@ Se utilizó el software Cisco Packet Tracer para diseñar y simular conexiones a
 
 a.
 ### Topología
-![image](https://github.com/Juanherndia/Lab_Cisco/assets/140460669/cfe27b4f-e9d9-480b-90ab-4f9ad71dbe7c)
+![Captura de pantalla 2024-05-04 140132](https://github.com/Juanherndia/Lab_Cisco/assets/145281367/2a366623-1370-4154-9b3a-7c0ed8b872e1)
+
+
 
 b.
 Se llevó a cabo un proceso estructurado que comenzó con la instalación del cableado, asegurando la conectividad entre los patch panels mediante punchdowns. Luego, se estableció la conexión del Switch 1 al patch panel A para habilitar la red de los equipos de la sala. Posteriormente, se asignaron direcciones IPv4 estáticas a cada computadora para garantizar la comunicación dentro de la red. En paralelo, se configuraron las VLAN nativas en los tres switches, y en el Switch 1 se implementaron las VLAN 30, 15 y 10. Seguidamente, se configuró el Router 1 para crear subredes específicas, empleando el protocolo de trunking para asociarlas con las VLAN nativas de los switches. Se completó el proceso con la configuración inicial de los switches y el router, que incluyó la asignación de nombres, contraseñas de acceso, mensajes de inicio y la especificación del número de usuarios permitidos en la red.
