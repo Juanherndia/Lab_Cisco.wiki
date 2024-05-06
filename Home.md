@@ -43,17 +43,46 @@ a.
 
 
 b.
-Se llevó a cabo un proceso estructurado que comenzó con la instalación del cableado, asegurando la conectividad entre los patch panels mediante punchdowns. Luego, se estableció la conexión del Switch 1 al patch panel A para habilitar la red de los equipos de la sala. Posteriormente, se asignaron direcciones IPv4 estáticas a cada computadora para garantizar la comunicación dentro de la red. En paralelo, se configuraron las VLAN nativas en los tres switches, y en el Switch 1 se implementaron las VLAN 30, 15 y 10. Seguidamente, se configuró el Router 1 para crear subredes específicas, empleando el protocolo de trunking para asociarlas con las VLAN nativas de los switches. Se completó el proceso con la configuración inicial de los switches y el router, que incluyó la asignación de nombres, contraseñas de acceso, mensajes de inicio y la especificación del número de usuarios permitidos en la red.
+Se conecto todo utilizando cables de cobre y también teniendo en cuenta las configuraciones  detalladas de las VLAN en los switches. Comenzando con la conexión del Switch 1 al patch panel A, se estableció la base de la red para los equipos de la sala, asegurando la conectividad entre los patch panels mediante punchdowns.
 
-El acceso a la configuración de los dispositivos se facilitó mediante un cable de consola conectado a una de las computadoras. Esta metodología permitió una gestión centralizada y eficiente de la red, garantizando que todos los dispositivos estuvieran correctamente configurados y operativos. En el switch, se habilitaron y asignaron puertos exclusivamente para cada VLAN, asegurando así un entorno de red ordenado y seguro.  Individualmente, para el switch se habilitaron y dividieron unicamente los puertos que se usaron para cada VLAN. Posteriormente se crearon las siguientes VLAN en cada uno de los switches;
-1. VLAN 99: Enlaces troncales, Nativa y los puertos Fa0/1-5.
-2. VLAN 30: Tecnología, PC 1-4, Id: 172.19.30.0 y los puertos Fa0/6-9.
-3. VLAN 15: Marketing, PC 2-5, Id: 172.19.15.0 y los puertos Fa0/10-12.
-4. VLAN 10: Tesorería, PC 3-6, Id: 172.19.10.0 y los puertos Fa0/13-24.
+Posteriormente, se asignaron direcciones IPv4 estáticas a cada computadora, garantizando así una comunicación confiable dentro de la red. Al mismo tiempo, se configuraron las VLAN nativas en los tres switches, mientras que en el Switch 1 se implementaron específicamente las VLAN 30, 15 y 10.
 
-Para verificar que las VLANS hayan sido creadas correctamente, se utiliza el comando "show vlan brief" en el CLI del switch, el cual despliega la información acerca de las VLANS.
-En segundo lugar, para el router se configuro su default gateway. [2]
-Con esto se resuelve la pregunta de:  ¿Los PCs tienen conectividad con su puerta de enlace?, ya que segun lo evidenciado si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
+El Router 1 fue configurado meticulosamente para crear subredes específicas, utilizando el protocolo de trunking para asociarlas con las VLAN nativas de los switches. Este proceso culminó con la configuración inicial de los switches y el router, lo que incluyó la asignación de nombres, contraseñas de acceso, mensajes de inicio y la especificación del número de usuarios permitidos en la red.
+
+Para facilitar la gestión de los dispositivos, se habilitó el acceso a la configuración mediante un cable de consola conectado a una de las computadoras. Esta metodología permitió una gestión centralizada y eficiente de la red, asegurando que todos los dispositivos estuvieran correctamente configurados y operativos.
+
+En los switches, se habilitaron y asignaron puertos exclusivamente para cada VLAN, garantizando un entorno de red ordenado y seguro. Individualmente, se habilitaron y dividieron únicamente los puertos que se utilizaron para cada VLAN.
+
+Además, se conectaron los dispositivos inalámbricos al Access Point, y el controller se integró a la VLAN 55, destinada al servicio técnico. La WAN se estableció mediante un enlace punto a punto, lo que implicó activar las interfaces seriales y asignar una dirección IP a cada puerto. Se implementó un protocolo RIP para interconectar las redes.
+
+En los servidores, se configuraron las direcciones IP estáticas, permitiendo una interconexión fluida entre ellos. En el contexto de la red campus, se implementó un servidor DHCP que facilita la asignación automática de direcciones IP y DNS en los dispositivos, junto con la configuración de sus respectivas VLAN.
+
+Se crearon las siguientes VLAN en cada uno de los switches:
+
+VLAN 99 (Servidores): Esta VLAN se asignó a los switches SW1, SW2, SW3 y SW4 para la administración y la conectividad con los servidores. Las direcciones IP de gestión para los switches son las siguientes:
+SW1: 129.14.99.2
+SW2: 129.14.99.3
+SW3: 129.14.99.4
+SW4: 129.14.99.5
+VLAN 55 (Servicio Técnico): Se asignaron los puertos Fa0/1, Fa0/2, Fa0/6 y Gig0/1 en los switches para conectar dispositivos del servicio técnico. Las direcciones IP asignadas a los dispositivos son las siguientes:
+PC0: 129.14.55.7
+PC4: 129.14.55.11
+PC8: 129.14.55.15
+VLAN 40 (Profesores): Los puertos Fa0/16, Fa0/17, Fa0/18 y Gig0/2 de los switches se asignaron a esta VLAN para los profesores. Las direcciones IP de los dispositivos son:
+PC1: 129.14.40.8
+PC5: 129.14.40.12
+Laptop Profesor: 129.14.35.21
+VLAN 20 (Estudiantes): Se asignaron los puertos Fa0/11, Fa0/12, Fa0/13 y Fa0/14 de los switches a esta VLAN para los estudiantes. Las direcciones IP asignadas son:
+PC2: 129.14.20.9
+PC6: 129.14.20.13
+PC10: 129.14.20.17
+Tablet Estudiante: 129.14.35.20
+Laptop Estudiante: 129.14.35.22
+Smartphone: 129.14.35.19
+VLAN 35 (Biblioteca): Esta VLAN se asignó a los puertos Fa0/7, Fa0/8, Fa0/9 y Fa0/10 de los switches para la biblioteca. Las direcciones IP de los dispositivos son:
+PC3: 129.14.35.10
+PC7: 129.14.35.14
+PC11: 129.14.35.18
 
 
 c.
