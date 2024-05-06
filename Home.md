@@ -2,6 +2,7 @@
 
 ## Tabla de Contenidos
 - 1. Introducción
+     - Roles
      - Enfoque
      - Objetivos
 - 2. Herramientas 
@@ -12,6 +13,12 @@
 - 4. Resolucion a las preguntas
 - 5. Retos
 - 6. Conclusiones, recomendaciones y referencias
+
+## Roles
+
+1. Rosario: Configuración de VLANs y Subredes
+2. Juan Camilo: Desarrollo web y servidores
+3. Natalia: Tabla de direccionamiento para la topología
 
 ## Introducción
 Se plantea profundizar en los conceptos clave relacionados con redes LAN, WLAN, VLAN, IPv4 y Subneteo, así como en la construcción y configuración de redes de área Campus, la interconexión WAN e IPv4 en entornos emulados en Packet Tracer. Se abordará también la configuración de servicios esenciales como DHCP y DNS, junto con el análisis del flujo de datos de diversos servicios a través de la red. Este estudio proporcionará una comprensión detallada y práctica de los fundamentos y operaciones de las redes informáticas, con aplicaciones concretas en la configuración y gestión de infraestructuras de red.
