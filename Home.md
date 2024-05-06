@@ -1,4 +1,4 @@
-# Simulación red LAN
+# Subneteo, Configuración y simulación de LAN
 
 ## Tabla de Contenidos
 - 1. Introducción
