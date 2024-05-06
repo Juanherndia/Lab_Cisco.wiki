@@ -9,8 +9,8 @@
 - 3. Metodología
      - a. Selección de Topologías
      - b. Conexión de Dispositivos
-     - c. Protocolo STP
-- 4. Resolucion a las preguntas
+     - c. Configuración y verificación del funcionamiento de la topología 
+- 4. Resultado y Analisis
 - 5. Retos
 - 6. Conclusiones, recomendaciones y referencias
 
@@ -87,69 +87,102 @@ PC7: 129.14.35.14
 PC11: 129.14.35.18
 
 
-c.
+## Resultado y Analisis
 
-Para verificar que el protocolo STP estuviese configurado se suele usar el comando " show spanning-tree", mas sin embargo para este caso no se utilizo el comando "show spanning-tree", aunque configuré el protocolo en el router. No fue necesario para esta situación específica, dado que los switches ya lo tienen implementado. En cambio, nos centramos en configurar el trunking. Esta decisión se debe a que el diseño de la red no presenta bucles, y además, no hay interconexión directa de computadoras entre sí. [2]
+Describael  proceso  de  desarrollo  del  esquema  de  direccionamiento  IPv4  propuesto  por  su  equipo  y diligencie la tabla direccionamiento de la topología de red:
+
+El proceso de desarrollo del esquema de direccionamiento IPv4 implicó varios pasos para garantizar una asignación eficiente de direcciones IP en la topología de red. Aquí hay una descripción general de cómo se llevó a cabo:
+
+*Análisis de requisitos:** El equipo comenzó identificando las necesidades de la red, como la cantidad de dispositivos, las diferentes ubicaciones y las posibles expansiones futuras. Esto ayudó a determinar cuántas subredes serían necesarias y cómo se asignarían las direcciones IP.
+
+*Segmentación de la red:** Basándose en los requisitos identificados, se decidió dividir la red en subredes más pequeñas para mejorar la eficiencia y la seguridad. Esto implicó agrupar dispositivos similares en la misma subred, como profesores, estudiantes, servicio técnico, etc.
+
+*Selección de rangos de direcciones IP:** Se seleccionaron rangos de direcciones IP apropiados para cada subred, teniendo en cuenta el tamaño estimado de cada una y los posibles crecimientos futuros. Se aseguró de no superponerse con direcciones IP ya asignadas en otras subredes.
+
+*Asignación de direcciones IP estáticas y dinámicas:** Se decidió qué dispositivos requerirían direcciones IP estáticas y cuáles podrían obtenerlas dinámicamente a través de DHCP. Se reservaron rangos específicos de direcciones IP para servidores y otros dispositivos críticos que necesitaban direcciones estáticas.
+
+*Configuración de las tablas de enrutamiento:** Se configuraron las tablas de enrutamiento en los routers para asegurar que el tráfico se dirigiera correctamente entre las subredes, tanto localmente como hacia y desde la WAN.
+
+*Pruebas y ajustes:** Una vez que se implementó el esquema de direccionamiento, se llevaron a cabo pruebas exhaustivas para garantizar que todas las conexiones fueran exitosas y que no hubiera conflictos de direcciones IP. Se realizaron ajustes según fuera necesario.
+
+La tabla de direccionamiento de la topología de red se completaría con la siguiente información:
+-----------------------------------------------------------------------------------------------
+
+| Dispositivo       | Interfaz | Dirección IP    | Máscara de subred | Gateway predeterminada |
+|-------------------|----------|-----------------|-------------------|------------------------|
+| Router 1          | Gig0/0   | 129.14.0.1      | 255.255.0.0       | -                      |
+| Router 1          | Serial0/0| 11.131.5.1      | 255.255.255.252   | -                      |
+| PC0               | VLAN 55  | 129.14.55.7     | 255.255.255.0     | 129.14.0.1             |
+| PC1               | VLAN 40  | 129.14.40.8     | 255.255.255.0     | 129.14.0.1             |
+| PC2               | VLAN 20  | 129.14.20.9     | 255.255.255.0     | 129.14.0.1             |
+| PC3               | VLAN 35  | 129.14.35.10    | 255.255.255.0     | 129.14.0.1             |
+| PC4               | VLAN 55  | 129.14.55.11    | 255.255.255.0     | 129.14.0.1             |
+| PC5               | VLAN 40  | 129.14.40.12    | 255.255.255.0     | 129.14.0.1             |
+| PC6               | VLAN 20  | 129.14.20.13    | 255.255.255.0     | 129.14.0.1             |
+| PC7               | VLAN 35  | 129.14.35.14    | 255.255.255.0     | 129.14.0.1             |
+| PC8               | VLAN 55  | 129.14.55.15    | 255.255.255.0     | 129.14.0.1             |
+| PC9               | VLAN 40  | 129.14.40.16    | 255.255.255.0     | 129.14.0.1             |
+| PC10              | VLAN 20  | 129.14.20.17    | 255.255.255.0     | 129.14.0.1             |
+| PC11              | VLAN 35  | 129.14.35.18    | 255.255.255.0     | 129.14.0.1             |
+| Smartphone        | VLAN 20  | 129.14.35.19    | 255.255.255.0     | 129.14.0.1             |
+| Tablet Estudiante | VLAN 20  | 129.14.35.20    | 255.255.255.0     | 129.14.0.1             |
+| Laptop Profesor   | VLAN 40  | 129.14.35.21    | 255.255.255.0     | 129.14.0.1             |
+| Laptop Estudiante | VLAN 20  | 129.14.35.22    | 255.255.255.0     | 129.14.0.1             |
+| Laptop Técnico    | VLAN 55  | 129.14.35.23    | 255.255.255.0     | 129.14.0.1             |
+| Servidor DHCP     | VLAN 55  | 129.14.35.24    | 255.255.255.0     | 129.14.0.1             |
+| SW1               | VLAN 99  | 129.14.99.2     | 255.255.255.0     | 129.14.0.1             |
+| SW2               | VLAN 99  | 129.14.99.3     | 255.255.255.0     | 129.14.0.1             |
+| SW3               | VLAN 99  | 129.14.99.4     | 255.255.255.0     | 129.14.0.1             |
+| SW4               | VLAN 99  | 129.14.99.5     | 255.255.255.0     | 129.14.0.1             |
+| Servidor DNS      | LAN      | 209.174.54.5    | 255.255.255.0     | 11.131.5.1             |
+-----------------------------------------------------------------------------------------------
+
+Verificacion del funcionamiento y coneccion con el servidor haciendo ping con este: 
+![img1](https://github.com/Juanherndia/Lab_Cisco/assets/145281367/af98df48-f483-44b2-92c0-02de825d7ffd)
+
+Verificacion de la coneccion entre un PC de VLAN distintas generando un ping
+![WhatsApp Image 2024-05-05 at 10 47 20 PM](https://github.com/Juanherndia/Lab_Cisco/assets/145281367/10da4a1a-7ce8-44ba-9115-8c3d336f8c53)
+
+Verificacion de la coneccion entre un PC de la misma VLAN generando un ping
+![WhatsApp Image 2024-05-05 at 10 48 36 PM](https://github.com/Juanherndia/Lab_Cisco/assets/145281367/721776f4-4b3c-4460-9778-69f80a99f81d)
+
+Evidencia de como ingresar al controller y de su realizacion
+![WhatsApp Image 2024-05-05 at 10 57 44 PM](https://github.com/Juanherndia/Lab_Cisco/assets/145281367/935f5e08-eed8-4bec-9b23-faecf68e105f)
 
 
+Evalúe el flujo bidireccional de datos generado al acceder a la página alojada en el servidor Web por los nodos terminales (PCs y dispositivos móviles) de las diferentes VLANsque conforman la topología utilizando el servicio DNS:
 
-## Resolucion a las preguntas
+El flujo bidireccional de datos generado al acceder a la página alojada en el servidor web por los nodos terminales de las diferentes VLANs implica varios pasos y componentes en la topología de red.
 
- Verifique que haya conectividad entre las PCs pertenecientes a la misma VLAN.
-<img width="394" alt="ipconfig vlan" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/42144ae7-66c1-4d04-a83b-803f287e3031">
+Solicitud de DNS: Cuando un nodo terminal, como una PC o un dispositivo móvil, intenta acceder a la página web alojada en el servidor, primero debe traducir el nombre de dominio de la página en una dirección IP utilizando el servicio DNS. La solicitud de resolución de DNS se envía desde el dispositivo terminal a través de su VLAN correspondiente.
 
- ¿Qué comandos TCP/IP debe utilizar? 
+Consulta al servidor DNS: La solicitud de resolución de DNS se envía al servidor DNS, que está ubicado en la VLAN LAN y tiene una dirección IP específica (por ejemplo, 209.174.54.5). Esta consulta es bidireccional, ya que el dispositivo terminal envía la solicitud al servidor DNS, y el servidor DNS responde con la dirección IP asociada al nombre de dominio solicitado.
 
-Se pueden usar: show vlan brief, configure terminal, interface [interface-id | range vlan vlan-range], switchport access vlan [vlan-id | none], show vlan, entre otros con el objetivo de ver la conexión existente de una Vlan con un dispositivo [1]
+Respuesta del servidor DNS: El servidor DNS responde a la solicitud de resolución de DNS con la dirección IP del servidor web que aloja la página solicitada. Esta respuesta es bidireccional y se envía desde el servidor DNS de vuelta al nodo terminal que realizó la solicitud.
+Acceso a la página web: Una vez que el dispositivo terminal recibe la dirección IP del servidor web, se establece una conexión entre el nodo terminal y el servidor web. Esta conexión es bidireccional, ya que implica el envío de solicitudes desde el dispositivo terminal al servidor web y la recepción de respuestas desde el servidor web de vuelta al dispositivo terminal.
 
+Transferencia de datos: Después de establecer la conexión, se produce la transferencia de datos entre el nodo terminal y el servidor web. Esta transferencia de datos es bidireccional, ya que implica el envío de solicitudes HTTP desde el nodo terminal al servidor web y la entrega de páginas web y otros recursos desde el servidor web de vuelta al nodo terminal.
 
- ¿Los PCs tienen conectividad con su puerta de enlace? ¿Por qué? 
-
-Si, es el router, ya  que están conectados al switch, por ende tienen puertos fastethernet para conectarse a otros dispositivos
-
-<img width="535" alt="root bridge" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/3dfc97ca-2717-438f-bc19-d2fda770824f">
-
- ¿Existe conectividad entre PCs pertenecientes a VLAN distintas? ¿Por qué? 
-
-En efecto, ya que unos pc están conectados a una Vlan, mientras otros están conectados a otra Vlan, y estos reciben información o interactuar de alguna forma con ellas gracias a la Topografía troncal que se está manejando
-
- Capture la verificación realizada.
-<img width="395" alt="ping otro compu" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/16b647c9-e9a0-4889-9485-4081fff4486f">
-
-
- Verifique que el protocolo STP esté configurado. ¿Qué comando CISCO debe utilizar? 
-
-Se usa show spanning-tree , no lo usé pero sí configuré el protocolo en el router, para este caso en particular no lo necesitamos ya que los switches ya lo tienen, lo que se configura es el trunking. Esto se debe a que no había bucles en el diseño, no interconectamos computadores directamente
-
-¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
-El switch 2 fue asignado como puente raíz ya que este tiene la dirección MAC menor entre todos los otros switches. Esto se puede comprobar usando el comando "show spanning-tree", el cual nos muestra el orden de prioridad de los switches. 
- 
-Capture la verificación realizada.
-
-<img width="850" alt="ping gateway" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/ff067544-4375-4a8b-a7ee-ff3a2770e0d8">
-
-
-
- Verifique que sea posible hacer Telnet desde un PC a los demás switches y al router R1. ¿Qué comando TCP/IP debe utilizar?
-
-Sí se puede desde los dispositivos que hacen parte de la tabla arp del switch, no se necesita comando, solo se muestra el Enable en la casilla de verificación Telnet Service para evidenciar que sí se puede desde los dispositivos en este caso en particular, pero se podría escribir “telnet”, el nombre del equipo remoto o la dirección IP y esperar a que la conexión de Telnet haga ping en el puerto para comprobar si está abierto.
-
- Capture la verificación realizada.
-<img width="935" alt="telnet sw1" src="https://github.com/Juanherndia/Lab_Cisco/assets/145281367/9eeba84a-a7ad-4e96-a582-baad6627798a">
-
+análisis utilizando capturas con el simulador en el video: https://www.youtube.com/watch?v=sEkdPNdhbxc&t=136s
 
 
 ## Retos
 
-Nos enfrentamos a dificultades debido a que estábamos tratando las VLANs como si fueran normales, lo que provocó que el protocolo trunking del router no funcionara correctamente.
-Lo solucionamos configurando correctamente las VLANs en los switches y el router, utilizando el protocolo adecuado de trunking, como IEEE 802.1Q. Esto implica configurar los puertos en los switches que conectan con el router como puertos de trunking, asegurándonos de que el router esté configurado para admitir y etiquetar correctamente el tráfico VLAN. Una vez realizada esta configuración, el protocolo trunking permitirá que el tráfico de VLAN fluya correctamente entre los switches y el router, asegurando una comunicación eficiente entre las diferentes VLANs de la red. (2)
+Nos enfrentamos a dificultades debido a que hubo un problema con el Access point y el controlador.
+Tuvimos que verificar la conectividad entre el Access Point y el controlador, y nos aseguramos de que estuvieran en la misma VLAN y de que los puertos estuvieran correctamente configurados, despues solo realizaríamos un reinicio de ambos dispositivos para restablecer su funcionamiento.
+
+Adicionalmente tuvimos problemas a la hora de lograr mostrar el http del servidor web ya que el cisco paquet tracer generó conflicto debido al uso de styles dentro del html.
+Tuvimos que eliminar los styles y ya pudo funcionar adecuadamente
+
+
+
 
 ## Conclusiones, recomendaciones y referencias
-En el desarrollo de este laboratorio, pudimos evidenciar como es el procedimiento para crear una red local junto con redes virtuales con el objetivo de ahorrar dispositivos fisicos en la topología y montaje de la red. Además de esto tuvimos en cuenta el cableado estructurado que proximante nos facilitará la conexión entre diferentes racks. Teniendo en cuenta lo anterior, dentro de la construcción de la red pudimos evidenciar el protocolo spanning-tree, el cuál ya se encuentra configurado por defecto. Finalmente, para para poder verificar el funcionamiento de la red local, utilizamos los comandos mencionados anteriormente.
 
-Recomendamos no cometer los mismos errores que nosotros y aprender de nuestros errores asi como nosotros lo hicimos.
+En el desarrollo de este laboratorio, pudimos evidenciar como se destaca la importancia de una implementación estructurada, desde la instalación del cableado hasta la configuración detallada de dispositivos de red, para garantizar coherencia y orden. La correcta configuración de VLANs segmenta eficientemente la red, mejorando la seguridad y gestión del tráfico. Asimismo, asignar direcciones IP estáticas a servidores y dispositivos críticos asegura comunicaciones estables
 
-[1] Configuración de los parámetros de interfaz de puerto a VLAN en un switch a través de la CLI. (2024, 1 enero). Cisco. https://www.cisco.com/c/es_mx/support/docs/smb/switches/cisco-small-business-300-series-managed-switches/smb5653-configure-port-to-vlan-interface-settings-on-a-switch-throug.html Lectures. (2024). 
+Recomendamos utilizar máscaras de subred adecuadas para minimizar el desperdicio de direcciones IP y garantizar una gestión eficiente del espacio de direcciones. Para solucionar errores, veridicar bien la configuración de las VLANs y direcciones IP para detectar posibles conflictos o desperdicios de direcciones, finalmente evitar usar estilos de css en los servidores ya que puede generar errores
 
-[2] Lecture#4 - Part 1  And Lecture#3-Part-3. https://unisabanaedu.sharepoint.com/sites/Section_37800134574637/_layouts/15/Doc.aspx?sourcedoc={0faf82df-0dbd-4459-a87b-883f81fb9734}&action=view&wd=target%28_Content%20Library%2FUsing%20the%20Content%20Library.one%7C79744ef6-70d6-4810-a9af-2873af1b90f9%2FLecture3-Part-3%7Cc1b0d15d-3207-934c-ad12-78a32fabf640%2F%29
+
+
 
