@@ -5,6 +5,7 @@
      - Roles
      - Enfoque
      - Objetivos
+     - Comparacion
 - 2. Herramientas 
 - 3. Metodología
      - a. Selección de Topologías
@@ -29,6 +30,12 @@ Se plantea profundizar en los conceptos clave relacionados con redes LAN, WLAN, 
 * Configurar el servicio de gestión dinámica de direcciones IP basado en DHCP.
 * Configurar el servicio de espacio de nombres de dominio basado en DNS.
 * Simular y analizar el flujo de datos de los diferentes servicios a través de la red en Packet Tracer.
+
+## Comparacion
+
+* Los diseños de coneccion LAN
+
+Cabe aclaraar que ambos diseños de conección LAN presentan características y consideraciones únicas que se evaluan en función de los requisitos específicos y las limitaciones del entorno que se trabaje o maneje. El diseño de conexión LAN tradicional, como se observa en el primer caso, utiliza un enfoque de red plana donde todos los dispositivos están conectados a través de un solo dominio de difusión. Este diseño es relativamente simple de implementar y administrar, pero puede resultar en congestión de la red y una seguridad reducida debido a la falta de segmentación. Por otro lado, el diseño de conexión LAN jerárquica, representado en el segundo caso, emplea una estructura en capas con switches de acceso, distribución y núcleo. Este enfoque segmenta la red en dominios de difusión más pequeños, lo que mejora el rendimiento, la escalabilidad y la seguridad al limitar el alcance de las transmisiones de difusión y proporcionar puntos de control de acceso más granulares. Sin embargo, este diseño puede ser más complejo de configurar y mantener, y puede requerir una inversión inicial más alta en hardware. En última instancia, la elección entre estos diseños dependerá de factores como el tamaño y la complejidad de la red, los requisitos de rendimiento y seguridad, así como los recursos disponibles para la implementación y gestión.
 
 ## Herramientas:
 Se utilizó el software Cisco Packet Tracer para diseñar y simular conexiones alámbricas e inalámbricas.
