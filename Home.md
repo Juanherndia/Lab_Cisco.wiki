@@ -60,17 +60,19 @@ En los servidores, se configuraron las direcciones IP estáticas, permitiendo un
 Se crearon las siguientes VLAN en cada uno de los switches:
 
 VLAN 99 (Servidores): Esta VLAN se asignó a los switches SW1, SW2, SW3 y SW4 para la administración y la conectividad con los servidores. Las direcciones IP de gestión para los switches son las siguientes:
-SW1: 129.14.99.2
-SW2: 129.14.99.3
-SW3: 129.14.99.4
-SW4: 129.14.99.5
+- SW1: 129.14.99.2
+- SW2: 129.14.99.3
+- SW3: 129.14.99.4
+- SW4: 129.14.99.5
+
 VLAN 55 (Servicio Técnico): Se asignaron los puertos Fa0/1, Fa0/2, Fa0/6 y Gig0/1 en los switches para conectar dispositivos del servicio técnico. Las direcciones IP asignadas a los dispositivos son las siguientes:
-PC0: 129.14.55.7
-PC4: 129.14.55.11
-PC8: 129.14.55.15
+- PC0: 129.14.55.7
+- PC4: 129.14.55.11
+- PC8: 129.14.55.15
+
 VLAN 40 (Profesores): Los puertos Fa0/16, Fa0/17, Fa0/18 y Gig0/2 de los switches se asignaron a esta VLAN para los profesores. Las direcciones IP de los dispositivos son:
-PC1: 129.14.40.8
-PC5: 129.14.40.12
+- PC1: 129.14.40.8
+- PC5: 129.14.40.12
 Laptop Profesor: 129.14.35.21
 VLAN 20 (Estudiantes): Se asignaron los puertos Fa0/11, Fa0/12, Fa0/13 y Fa0/14 de los switches a esta VLAN para los estudiantes. Las direcciones IP asignadas son:
 PC2: 129.14.20.9
