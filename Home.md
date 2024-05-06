@@ -40,7 +40,7 @@ a.
 ### Topología
 ![Captura de pantalla 2024-05-04 140132](https://github.com/Juanherndia/Lab_Cisco/assets/145281367/2a366623-1370-4154-9b3a-7c0ed8b872e1)
 
-
+La topología de red incluye varias VLANs con diferentes requisitos de direcciones IP, una WAN utilizando un enlace serial punto a punto y una LAN dedicada para servidores. La red "Campus" utiliza la dirección base 129.11+X.0.0/16. Las VLANs 35, 20 y 50 están diseñadas para admitir hasta 1024 clientes cada una, mientras que las VLANs 99 y 55 pueden soportar hasta 254 clientes cada una. La WAN se establece con un enlace serial punto a punto utilizando la dirección base 11.131.2+X.0/24. Por otro lado, la LAN de servidores se configura con la dirección base 209.174.51+X.0/24, con una capacidad para 30 clientes. La ONE se estructura en torno a tres componentes principales: la red "Campus", la WAN (Wide Area Network) y la LAN de Servidores. 
 
 b.
 Se conecto todo utilizando cables de cobre y también teniendo en cuenta las configuraciones  detalladas de las VLAN en los switches. Comenzando con la conexión del Switch 1 al patch panel A, se estableció la base de la red para los equipos de la sala, asegurando la conectividad entre los patch panels mediante punchdowns.
