@@ -38,6 +38,9 @@ Se utilizó el software Cisco Packet Tracer para diseñar y simular conexiones a
 
 
 ## Metodología
+a. Topología
+![image](https://github.com/Juanherndia/Lab_Cisco/assets/140460669/5dec6831-67ed-4183-80a3-898bd11dae78)
+
 
 
 ## Resultado y Analisis
